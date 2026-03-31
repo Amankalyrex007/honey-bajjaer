@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Hostel Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-building-user"></i> HMS</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-target="dashboard-section">
+                        <i class="fa-solid fa-chart-line"></i> Dashboard
+                    </li>
+                    <li class="nav-item" data-target="students-section">
+                        <i class="fa-solid fa-user-graduate"></i> Students
+                    </li>
+                    <li class="nav-item" data-target="rooms-section">
+                        <i class="fa-solid fa-bed"></i> Rooms
+                    </li>
+                    <li class="nav-item" data-target="fees-section">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> Fees
+                    </li>
+                    <li class="nav-item" data-target="complaints-section">
+                        <i class="fa-solid fa-clipboard-list"></i> Complaints
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="export-btn" class="btn btn-outline" title="Export Data to JSON">
+                        <i class="fa-solid fa-download"></i> Export
+                    </button>
+                    <button id="theme-toggle" class="btn btn-icon" title="Toggle Dark Mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Sections Container -->
+            <div class="sections-container">
+                
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section active">
+                    <div class="dashboard-cards">
+                        <div class="card stat-card">
+                            <div class="stat-icon bg-primary"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-details">
+                                <h3>Total Students</h3>
+                                <p id="stat-total-students">0</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon bg-info"><i class="fa-solid fa-door-open"></i></div>
+                            <div class="stat-details">
+                                <h3>Total Rooms</h3>
+                                <p id="stat-total-rooms">0</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon bg-warning"><i class="fa-solid fa-bed"></i></div>
+                            <div class="stat-details">
+                                <h3>Occupied Rooms</h3>
+                                <p id="stat-occupied-rooms">0</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon bg-success"><i class="fa-solid fa-check-circle"></i></div>
+                            <div class="stat-details">
+                                <h3>Vacant Rooms</h3>
+                                <p id="stat-vacant-rooms">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Students Section -->
+                <section id="students-section" class="content-section">
+                    <div class="section-header">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="student-search" placeholder="Search students...">
+                        </div>
+                        <button class="btn btn-primary" id="add-student-btn">
+                            <i class="fa-solid fa-plus"></i> Add Student
+                        </button>
+                    </div>
+                    <div class="card table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Course</th>
+                                    <th>Room No.</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-table-body">
+                                <!-- Dynamic Content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Rooms Section -->
+                <section id="rooms-section" class="content-section">
+                    <div class="section-header">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="room-search" placeholder="Search rooms...">
+                        </div>
+                        <button class="btn btn-primary" id="add-room-btn">
+                            <i class="fa-solid fa-plus"></i> Add Room
+                        </button>
+                    </div>
+                    <div class="card table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Room No.</th>
+                                    <th>Type</th>
+                                    <th>Capacity</th>
+                                    <th>Occupied</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rooms-table-body">
+                                <!-- Dynamic Content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Fees Section -->
+                <section id="fees-section" class="content-section">
+                    <div class="section-header">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="fee-search" placeholder="Search by student...">
+                        </div>
+                        <button class="btn btn-primary" id="add-fee-btn">
+                            <i class="fa-solid fa-plus"></i> Record Fee
+                        </button>
+                    </div>
+                    <div class="card table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Fee ID</th>
+                                    <th>Student Name</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fees-table-body">
+                                <!-- Dynamic Content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Complaints Section -->
+                <section id="complaints-section" class="content-section">
+                    <div class="section-header">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="complaint-search" placeholder="Search complaints...">
+                        </div>
+                        <button class="btn btn-primary" id="add-complaint-btn">
+                            <i class="fa-solid fa-plus"></i> New Complaint
+                        </button>
+                    </div>
+                    <div class="card table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>CID</th>
+                                    <th>Student Name</th>
+                                    <th>Issue Description</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="complaints-table-body">
+                                <!-- Dynamic Content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Student Modal -->
+    <div id="student-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="student-modal-title">Add Student</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="student-form">
+                <input type="hidden" id="student-id">
+                <div class="form-group">
+                    <label for="student-name">Full Name</label>
+                    <input type="text" id="student-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-phone">Phone Number</label>
+                    <input type="text" id="student-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-course">Course</label>
+                    <input type="text" id="student-course" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-room">Assign Room</label>
+                    <select id="student-room" required>
+                        <option value="">Select Room</option>
+                        <!-- Dynamic Options -->
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Room Modal -->
+    <div id="room-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="room-modal-title">Add Room</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="room-form">
+                <input type="hidden" id="room-id">
+                <div class="form-group">
+                    <label for="room-number">Room Number</label>
+                    <input type="text" id="room-number" required>
+                </div>
+                <div class="form-group">
+                    <label for="room-type">Room Type</label>
+                    <select id="room-type" required>
+                        <option value="Single">Single</option>
+                        <option value="Double">Double</option>
+                        <option value="Shared">Shared</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="room-capacity">Capacity</label>
+                    <input type="number" id="room-capacity" min="1" max="10" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Room</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Fee Modal -->
+    <div id="fee-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="fee-modal-title">Record Fee</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="fee-form">
+                <input type="hidden" id="fee-id">
+                <div class="form-group">
+                    <label for="fee-student">Student</label>
+                    <select id="fee-student" required>
+                        <option value="">Select Student</option>
+                        <!-- Dynamic Options -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fee-amount">Amount</label>
+                    <input type="number" id="fee-amount" required>
+                </div>
+                <div class="form-group">
+                    <label for="fee-status">Status</label>
+                    <select id="fee-status" required>
+                        <option value="Paid">Paid</option>
+                        <option value="Unpaid">Unpaid</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fee-date">Date</label>
+                    <input type="date" id="fee-date" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Fee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Complaint Modal -->
+    <div id="complaint-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="complaint-modal-title">New Complaint</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="complaint-form">
+                <input type="hidden" id="complaint-id">
+                <div class="form-group">
+                    <label for="complaint-student">Student</label>
+                    <select id="complaint-student" required>
+                        <option value="">Select Student</option>
+                        <!-- Dynamic Options -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="complaint-issue">Issue Description</label>
+                    <textarea id="complaint-issue" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="complaint-date">Date</label>
+                    <input type="date" id="complaint-date" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Complaint</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
